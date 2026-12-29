@@ -1,0 +1,17 @@
+<div class="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/40 backdrop-blur-sm sm:items-center sm:p-4" (click)="cancelled.emit()">
+  <div role="alertdialog" aria-modal="true" aria-labelledby="cd-t" (click)="$event.stopPropagation()"
+       class="max-h-[92vh] w-full overflow-y-auto rounded-t-3xl border border-sky-300 bg-white p-5 shadow-2xl sm:rounded-3xl sm:p-6"
+       [class]="ancho() === 'lg' ? 'sm:max-w-2xl' : 'sm:max-w-sm'">
+    <h2 id="cd-t" class="font-serif text-xl font-bold text-slate-900 sm:text-2xl">{{ titulo() }}</h2>
+    <p class="mt-2 text-sm text-slate-600">{{ mensaje() }}</p>
+
+    <ng-content />
+
+    <div class="mt-5 grid grid-cols-2 gap-3">
+      <button type="button" (click)="cancelled.emit()" class="rounded-xl border border-slate-300 py-2.5 font-semibold text-slate-700">Cancelar</button>
+      <button type="button" (click)="confirmed.emit()" [disabled]="deshabilitado()"
+        class="rounded-xl py-2.5 font-semibold text-white disabled:opacity-50"
+        [class]="peligro() ? 'bg-red-600' : 'bg-sky-600'">{{ textoConfirmar() }}</button>
+    </div>
+  </div>
+</div>

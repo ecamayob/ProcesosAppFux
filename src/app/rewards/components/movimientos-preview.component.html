@@ -1,0 +1,58 @@
+<section class="mt-4" aria-live="polite" aria-label="Movimientos a procesar">
+  @switch (svc.movsEstado()) {
+    @case ('cargando') {
+      <p class="animate-pulse rounded-xl bg-slate-50 p-6 text-center text-sm text-slate-500">Cargando movimientos…</p>
+    }
+    @case ('error') {
+      <div role="alert" class="rounded-xl bg-red-50 p-4 text-center text-sm text-red-700">
+        No se pudo cargar el detalle de movimientos.
+        <button type="button" (click)="svc.cargarPreviewMovimientos()" class="ml-2 font-semibold underline">Reintentar</button>
+      </div>
+    }
+    @case ('listo') {
+      <div class="grid grid-cols-2 gap-3">
+        <div class="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3">
+          <p class="text-xs font-medium uppercase text-slate-500">Por registrar</p>
+          <p class="text-2xl font-bold text-emerald-700">{{ nuevos() }}</p>
+        </div>
+        <div class="rounded-xl border border-sky-200 bg-sky-50/70 p-3">
+          <p class="text-xs font-medium uppercase text-slate-500">Por actualizar</p>
+          <p class="text-2xl font-bold text-sky-800">{{ actualizar() }}</p>
+        </div>
+      </div>
+
+      <div class="mt-3 max-h-56 overflow-auto rounded-xl border border-slate-200">
+        <table class="w-max min-w-full border-separate border-spacing-0 text-left text-xs sm:text-sm">
+          <thead>
+            <tr>
+              @for (c of columnas; track c) {
+                <th scope="col" class="sticky top-0 whitespace-nowrap border-b bg-slate-50 px-3 py-2 font-semibold text-slate-700">{{ c }}</th>
+              }
+            </tr>
+          </thead>
+          <tbody class="text-slate-800">
+            @for (m of svc.movsPreview(); track $index) {
+              <tr class="odd:bg-white even:bg-slate-50/70">
+                <td class="whitespace-nowrap border-b border-slate-100 px-3 py-2">
+                  <span class="rounded-full px-2 py-0.5 text-xs font-semibold"
+                    [class]="m.accion === 'Registrar' ? 'bg-emerald-100 text-emerald-700' : 'bg-sky-100 text-sky-800'">{{ m.accion }}</span>
+                </td>
+                <td class="whitespace-nowrap border-b border-slate-100 px-3 py-2">{{ m.movimientosBeneficioId }}</td>
+                <td class="whitespace-nowrap border-b border-slate-100 px-3 py-2">{{ m.orderId }}</td>
+                <td class="whitespace-nowrap border-b border-slate-100 px-3 py-2">{{ m.customerId }}</td>
+                <td class="whitespace-nowrap border-b border-slate-100 px-3 py-2">{{ m.puntosOrderId }}</td>
+                <td class="whitespace-nowrap border-b border-slate-100 px-3 py-2">{{ m.fechaRegistro }}</td>
+                <td class="whitespace-nowrap border-b border-slate-100 px-3 py-2">
+                  <span class="inline-block min-w-6 rounded-full px-2 py-0.5 text-center text-xs font-semibold text-white" [class]="clase(m.orderStatusId)">{{ m.orderStatusId }}</span>
+                </td>
+                <td class="whitespace-nowrap border-b border-slate-100 px-3 py-2">{{ m.ingresoBeneficioId }}</td>
+              </tr>
+            } @empty {
+              <tr><td [attr.colspan]="columnas.length" class="p-5 text-center text-slate-500">No hay movimientos para registrar o actualizar.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  }
+</section>

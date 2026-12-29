@@ -1,0 +1,24 @@
+<section aria-label="Filtros" class="rounded-2xl bg-white p-4 mb-4 shadow">
+  <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1.5fr_1.5fr_auto] lg:items-end">
+    <label class="block text-xs font-medium text-slate-600">OrderId
+      <input type="text" inputmode="numeric" autocomplete="off" placeholder="19497480"
+        [value]="svc.filtroOrderId()" (input)="onInput('filtroOrderId', $event)"
+        class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200" />
+    </label>
+    <label class="block text-xs font-medium text-slate-600">Retorno SAP
+      <input type="text" autocomplete="off" placeholder=""
+        [value]="svc.filtroSap()" (input)="onInput('filtroSap', $event)"
+        class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200" />
+    </label>
+    <label class="block text-xs font-medium text-slate-600">Retorno DIAN
+      <input type="text" autocomplete="off" placeholder=""
+        [value]="svc.filtroDian()" (input)="onInput('filtroDian', $event)"
+        class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200" />
+    </label>
+    <button type="button" (click)="svc.limpiarFiltros()" [disabled]="!svc.hayFiltros()"
+      class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40">Limpiar</button>
+  </div>
+  <p class="mt-2 text-xs text-slate-500" aria-live="polite">
+    Mostrando {{ svc.filtrados().length }} de {{ svc.registros().length }} registros
+  </p>
+</section>
